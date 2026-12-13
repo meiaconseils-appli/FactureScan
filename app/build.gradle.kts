@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.meia.facturescan"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.meia.facturescan"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 2
         versionName = "1.1"
     }
