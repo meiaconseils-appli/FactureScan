@@ -54,7 +54,7 @@ object ExcelUpdater {
         val header: Row = sheet.getRow(sheet.firstRowNum)
             ?: throw IllegalStateException("Aucun en-tête trouvé dans la feuille $sheetName")
         val map = mutableMapOf<String, Int>()
-        for (cell in header.cells) {
+        for (cell in header.toList()) {
             val text = try { cell.stringCellValue } catch (e: Exception) { continue }
             val field = headerToField(text)
             if (field != null && !map.containsKey(field)) map[field] = cell.columnIndex
@@ -72,7 +72,7 @@ object ExcelUpdater {
         var last = sheet.firstRowNum
         for (r in sheet.firstRowNum..sheet.lastRowNum) {
             val row = sheet.getRow(r) ?: continue
-            val hasData = row.cells.any { c ->
+            val hasData = row.toList().any { c ->
                 when (c.cellType) {
                     CellType.STRING -> c.stringCellValue.isNotBlank()
                     CellType.NUMERIC -> true
@@ -80,7 +80,7 @@ object ExcelUpdater {
                     else -> false
                 }
             }
-            val isTotalRow = row.cells.any { c ->
+            val isTotalRow = row.toList().any { c ->
                 c.cellType == CellType.STRING && c.stringCellValue.trim().uppercase().contains("TOTAL")
             }
             if (hasData && !isTotalRow) last = r
@@ -102,7 +102,7 @@ object ExcelUpdater {
 
             // Anti-écrasement : la ligne cible doit être vide
             val existing = sheet.getRow(insertRowNum)
-            if (existing != null && existing.cells.any {
+            if (existing != null && existing.toList().any {
                     when (it.cellType) {
                         CellType.STRING -> it.stringCellValue.isNotBlank()
                         CellType.NUMERIC, CellType.FORMULA -> true
