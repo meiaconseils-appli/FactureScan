@@ -20,7 +20,12 @@ android {
             isMinifyEnabled = false
         }
     }
-
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.14"
+    }
     compileOptions {
         // Nécessaire pour Apache POI (API java.time/nio utilisées en interne)
         isCoreLibraryDesugaringEnabled = true
