@@ -67,10 +67,9 @@ dependencies {
     implementation("com.google.api-client:google-api-client-android:2.4.0") {
         exclude(group = "org.apache.httpcomponents")
     }
-    implementation("com.google.apis:google-api-services-drive:v3-rev20240629-2.0.0") {
-        exclude(group = "org.apache.httpcomponents")
+    implementation("com.google.apis:google-api-services-drive:v3-rev20230807-2.0.0") {
+    exclude(group = "org.apache.httpcomponents")
     }
-
     // Lecture/écriture du classeur .xlsx
     implementation("org.apache.poi:poi-ooxml:5.2.5")
 }
