@@ -64,6 +64,7 @@ dependencies {
 
     // OCR 100 % local (ML Kit, modèle embarqué, aucune donnée envoyée)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.4")
 
     // Google Drive (REST) + authentification
     implementation("com.google.android.gms:play-services-auth:21.2.0")
